@@ -1,0 +1,54 @@
+# AAOS Learning
+
+Project 1: Building AOSP Android Automotive OS (AAOS) from source and running it on a Cuttlefish virtual device.
+
+## Goals
+- Get comfortable with the huge AOSP codebase
+- Learn the Soong/Ninja build system
+- Run and debug a Cuttlefish virtual device
+- Next stage: write my own RRO (Runtime Resource Overlay) package
+
+## Environment
+- Ubuntu, 12 cores, 15 GB RAM, VT-x
+- Source and build output on a 1 TB HDD (ext4), mounted at `/mnt/aosp`
+- Swap on NVMe: 32 GB + 48 GB
+- AOSP: `android-17.0.0_r1` (Android 17 "Baklava")
+- Target: `aosp_cf_x86_64_auto-trunk_staging-userdebug`
+
+## Steps
+1. **Disk**: formatted the HDD as ext4 and mounted it by UUID in `/etc/fstab` (see `configs/fstab-example.txt`).
+2. **repo**: installed the launcher, then:
+   ```bash
+   repo init -u https://android.googlesource.com/platform/manifest -b android-17.0.0_r1 --depth=1 --partial-clone
+   repo sync -j2
+   ```
+3. **Build**:
+   ```bash
+   cd /mnt/aosp && source build/envsetup.sh
+   export SOONG_INCREMENTAL_ANALYSIS=false
+   lunch aosp_cf_x86_64_auto-trunk_staging-userdebug
+   systemd-inhibit --what=sleep:idle:handle-lid-switch --why="AOSP build" m -j6
+   ```
+4. **Cuttlefish host packages** (`cuttlefish-base`, `cuttlefish-user`): built from `google/android-cuttlefish` (`tools/buildutils/build_packages.sh`), installed, then rebooted.
+5. **Run**: `scripts/run-cuttlefish.sh`, then open `https://localhost:8443` in a browser.
+6. **Verify**:
+   ```bash
+   adb devices
+   adb shell getprop sys.boot_completed   # 1 = booted
+   ```
+   Stop the device with `stop_cvd`.
+
+## Status
+- [x] Source synced
+- [x] Clean AAOS image built
+- [x] Booted on Cuttlefish
+- [ ] Own RRO package (`rro/`): `Android.bp`, `AndroidManifest.xml`, `PRODUCT_PACKAGES`
+- [ ] Verify with `adb shell cmd overlay list`
+
+## Layout
+- `docs/problems.md`: problems I hit and how I fixed them
+- `scripts/`: launch script
+- `configs/`: configuration examples
+- `rro/`: my overlay module (in progress)
+
+Note: the AOSP source and `out/` are not in this repo (139 GB+).

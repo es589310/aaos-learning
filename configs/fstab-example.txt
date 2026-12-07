@@ -1,0 +1,6 @@
+# AOSP disk (replace <UUID> with your own: sudo blkid)
+UUID=<UUID>  /mnt/aosp  ext4  defaults,noatime,nofail,x-gvfs-show  0  2
+
+# Extra swap files
+/swapfile2 none swap sw,pri=20 0 0
+/swapfile3 none swap sw,pri=20 0 0
