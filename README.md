@@ -42,8 +42,8 @@ Project 1: Building AOSP Android Automotive OS (AAOS) from source and running it
 - [x] Source synced
 - [x] Clean AAOS image built
 - [x] Booted on Cuttlefish
-- [ ] Own RRO package (`rro/`): `Android.bp`, `AndroidManifest.xml`, `PRODUCT_PACKAGES`
-- [ ] Verify with `adb shell cmd overlay list`
+- [x] Own RRO package (`rro/`): `Android.bp`, `AndroidManifest.xml`, `PRODUCT_PACKAGES`
+- [x] Verify with `adb shell cmd overlay list`
 
 ## Layout
 - `docs/problems.md`: problems I hit and how I fixed them
@@ -52,3 +52,14 @@ Project 1: Building AOSP Android Automotive OS (AAOS) from source and running it
 - `rro/`: my overlay module (in progress)
 
 Note: the AOSP source and `out/` are not in this repo (139 GB+).
+
+## RRO result
+`rro/CarSettingsRRO` is a static Runtime Resource Overlay for CarSettings (`com.android.car.settings`).
+It renames the "Sound" and "Display" entries to "Sound (RRO test)" and "Display (RRO test)".
+
+- Module: `EminCarSettingsRRO` (`runtime_resource_overlay` in `Android.bp`)
+- Added to the product with `PRODUCT_PACKAGES += EminCarSettingsRRO` (see `rro/aosp_cf.mk.patch`)
+- Install the module at `/mnt/aosp/vendor/emin/rro/CarSettingsRRO`
+- Verify: `adb shell cmd overlay list | grep -i emin` shows `[x] com.emin.car.settings.rro`
+
+Stop the virtual device: `HOME=/mnt/aosp/cvd_home stop_cvd`

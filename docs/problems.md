@@ -20,3 +20,14 @@
 - `launch_cvd` is only on PATH after `lunch`.
 - The build is very memory-hungry: `soong_build` needed 50+ GB during analysis.
 - Harmless messages: the `fetcher_config.json` syntax error line and the depfile `ignore missing out` warning.
+
+## RRO stage
+
+| Problem | Symptom | Fix |
+|---|---|---|
+| `stop_cvd: command not found` | New terminal has no AOSP environment | `source build/envsetup.sh` and `lunch` in every new terminal |
+| `stop_cvd` segfault | Could not read `/home/<user>/.cuttlefish_config.json` | VM was started with a custom HOME: `HOME=/mnt/aosp/cvd_home stop_cvd` |
+| RRO not applied | `cmd overlay list` showed `---`, state `STATE_NO_IDMAP` | CarSettings declares overlayable `CarSettings`; added `android:targetName="CarSettings"` to the overlay manifest |
+
+How I found it: `adb shell cmd overlay dump <pkg>` and `adb logcat -d | grep idmap` showed
+`android:targetName "" does not match overlayable name "CarSettings"`.

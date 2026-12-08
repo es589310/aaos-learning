@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          package="com.emin.car.settings.rro">
+    <application android:hasCode="false" />
+    <overlay
+        android:targetPackage="com.android.car.settings"
+        android:targetName="CarSettings"
+        android:priority="50"
+        android:isStatic="true" />
+</manifest>
