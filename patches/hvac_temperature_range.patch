@@ -1,0 +1,52 @@
+diff --git a/automotive/vehicle/aidl/impl/current/default_config/config/DefaultProperties.json b/automotive/vehicle/aidl/impl/current/default_config/config/DefaultProperties.json
+index 42113a2..96c747c 100644
+--- a/automotive/vehicle/aidl/impl/current/default_config/config/DefaultProperties.json
++++ b/automotive/vehicle/aidl/impl/current/default_config/config/DefaultProperties.json
+@@ -2462,22 +2462,18 @@
+             ],
+             "comment":
+                     "minFloatValue and maxFloatValue in area config should match corresponding values in configArray",
+-            "configArray": [
+-                175,
+-                325,
+-                5,
+-                600,
+-                900,
+-                10
+-            ],
++            "configArray": [160, 320, 5, 600, 920, 10],
+             "hasSupportedValueInfo": {
+                 "hasMinSupportedValue": true,
+                 "hasMaxSupportedValue": true,
+                 "hasSupportedValuesList": true
+             },
+-            "minFloatValue": 17.5,
+-            "maxFloatValue": 32.5,
++            "minFloatValue": 16.0,
++            "maxFloatValue": 32.0,
+             "supportedValues": [
++                16,
++                16.5,
++                17,
+                 17.5,
+                 18,
+                 18.5,
+@@ -2507,8 +2503,7 @@
+                 30.5,
+                 31,
+                 31.5,
+-                32,
+-                32.5
++                32
+             ]
+         },
+         {
+@@ -2528,7 +2523,7 @@
+             "property": "VehicleProperty::HVAC_TEMPERATURE_DISPLAY_UNITS",
+             "defaultValue": {
+                 "int32Values": [
+-                    "VehicleUnit::FAHRENHEIT"
++                    "VehicleUnit::CELSIUS"
+                 ]
+             },
+             "configArray": [

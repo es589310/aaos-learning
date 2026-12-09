@@ -1,0 +1,48 @@
+diff --git a/car_product/rro/CarResourceCommon/res-color/values/color_palettes.xml b/car_product/rro/CarResourceCommon/res-color/values/color_palettes.xml
+index 553291b..cc012ff 100644
+--- a/car_product/rro/CarResourceCommon/res-color/values/color_palettes.xml
++++ b/car_product/rro/CarResourceCommon/res-color/values/color_palettes.xml
+@@ -16,16 +16,16 @@
+   -->
+ <resources>
+     <!-- primary colors -->
+-    <color name="car_primary">@color/car_primary_80</color>
+-    <color name="car_on_primary">@color/car_primary_20</color>
+-    <color name="car_primary_container">@color/car_primary_30</color>
+-    <color name="car_on_primary_container">@color/car_primary_90</color>
++    <color name="car_primary">#00BFA5</color>
++    <color name="car_on_primary">#121417</color>
++    <color name="car_primary_container">#004D40</color>
++    <color name="car_on_primary_container">#A7F3E8</color>
+ 
+     <!-- secondary colors -->
+     <color name="car_secondary">@color/car_secondary_80</color>
+     <color name="car_on_secondary">@color/car_secondary_20</color>
+-    <color name="car_secondary_container">@color/car_secondary_30</color>
+-    <color name="car_on_secondary_container">@color/car_secondary_90</color>
++    <color name="car_secondary_container">#1F3A36</color>
++    <color name="car_on_secondary_container">#CFF3EC</color>
+ 
+     <!-- tertiary colors -->
+     <color name="car_tertiary">@color/car_tertiary_80</color>
+@@ -44,17 +44,17 @@
+     <color name="car_on_error_container">@color/car_red_90</color>
+ 
+     <!-- background colors -->
+-    <color name="car_background">@color/car_neutral_10</color>
++    <color name="car_background">#121417</color>
+     <color name="car_on_background">@color/car_neutral_90</color>
+ 
+     <!-- surface colors -->
+-    <color name="car_surface">@color/car_neutral_2</color>
++    <color name="car_surface">#121417</color>
+     <color name="car_on_surface">@color/car_neutral_90</color>
+     <color name="car_surface_dim">@color/car_neutral_6</color>
+     <color name="car_surface_bright">@color/car_neutral_24</color>
+     <color name="car_inverse_surface">@color/car_neutral_90</color>
+     <color name="car_inverse_on_surface">@color/car_neutral_20</color>
+-    <color name="car_surface_container">@color/car_neutral_12</color>
++    <color name="car_surface_container">#1E2229</color>
+     <color name="car_surface_container_low">@color/car_neutral_10</color>
+     <color name="car_surface_container_lowest">@color/car_neutral_4</color>
+     <color name="car_surface_container_high">@color/car_neutral_17</color>

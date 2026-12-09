@@ -1,5 +1,5 @@
 diff --git a/vsoc_x86_64_only/auto/aosp_cf.mk b/vsoc_x86_64_only/auto/aosp_cf.mk
-index 75a094a..a481b23 100644
+index 75a094a..acda5a6 100644
 --- a/vsoc_x86_64_only/auto/aosp_cf.mk
 +++ b/vsoc_x86_64_only/auto/aosp_cf.mk
 @@ -72,4 +72,6 @@ PRODUCT_VENDOR_PROPERTIES += \
@@ -10,4 +10,4 @@ index 75a094a..a481b23 100644
 \ No newline at end of file
 +endif
 +# My RRO (learning project)
-+PRODUCT_PACKAGES += EminCarSettingsRRO
++PRODUCT_PACKAGES += EminCarSettingsRRO EminCarSystemUIRRO

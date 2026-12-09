@@ -31,3 +31,9 @@
 
 How I found it: `adb shell cmd overlay dump <pkg>` and `adb logcat -d | grep idmap` showed
 `android:targetName "" does not match overlayable name "CarSettings"`.
+
+## Boot loop after enabling ufw (VHAL unreachable)
+
+- Symptom: black screen, `sys.boot_completed` never set, repeated ANRs and system_server restarts.
+- Root cause: ufw blocked guest-to-host traffic on `cvd-ebr`, so the guest VHAL could not reach `vhal_proxy_server` at 192.168.98.1:9300.
+- Fix: `sudo ufw allow in on cvd-ebr` (also `cvd-mtap-01`, `cvd-wifiap-01`).
