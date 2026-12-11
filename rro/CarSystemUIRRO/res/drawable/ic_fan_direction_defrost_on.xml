@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <path
+        android:fillColor="@color/hvac_icon_on_background_color"
+        android:pathData="M24,0L72,0A24,24 0,0 1,96 24L96,72A24,24 0,0 1,72 96L24,96A24,24 0,0 1,0 72L0,24A24,24 0,0 1,24 0z"/>
+    <group android:translateX="32" android:translateY="32" android:scaleX="1.3333" android:scaleY="1.3333">
+        <path
+            android:strokeColor="@color/hvac_icon_on_foreground_color"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M3,19 L6,6 H18 L21,19 Z"/>
+        <path
+            android:strokeColor="@color/hvac_icon_on_foreground_color"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M9,17 V10 M7.5,12 L9,10 L10.5,12"/>
+        <path
+            android:strokeColor="@color/hvac_icon_on_foreground_color"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M12,17 V10 M10.5,12 L12,10 L13.5,12"/>
+        <path
+            android:strokeColor="@color/hvac_icon_on_foreground_color"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M15,17 V10 M13.5,12 L15,10 L16.5,12"/>
+    </group>
+</vector>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <com.android.car.settings.common.TopLevelIconShapeDrawable
+            android:width="@*android:dimen/car_primary_icon_size"
+            android:height="@*android:dimen/car_primary_icon_size"
+            android:tint="#272D36"/>
+    </item>
+    <item>
+        <vector
+            android:width="@*android:dimen/car_primary_icon_size"
+            android:height="@*android:dimen/car_primary_icon_size"
+            android:viewportWidth="36"
+            android:viewportHeight="36">
+            <group android:translateX="6" android:translateY="6">
+                <path
+                    android:strokeColor="#00BFA5"
+                    android:strokeWidth="2"
+                    android:strokeLineCap="round"
+                    android:strokeLineJoin="round"
+                    android:pathData="M4,4 H10 V10 H4 Z"/>
+                <path
+                    android:strokeColor="#00BFA5"
+                    android:strokeWidth="2"
+                    android:strokeLineCap="round"
+                    android:strokeLineJoin="round"
+                    android:pathData="M14,4 H20 V10 H14 Z"/>
+                <path
+                    android:strokeColor="#00BFA5"
+                    android:strokeWidth="2"
+                    android:strokeLineCap="round"
+                    android:strokeLineJoin="round"
+                    android:pathData="M4,14 H10 V20 H4 Z"/>
+                <path
+                    android:strokeColor="#00BFA5"
+                    android:strokeWidth="2"
+                    android:strokeLineCap="round"
+                    android:strokeLineJoin="round"
+                    android:pathData="M14,14 H20 V20 H14 Z"/>
+            </group>
+        </vector>
+    </item>
+</layer-list>

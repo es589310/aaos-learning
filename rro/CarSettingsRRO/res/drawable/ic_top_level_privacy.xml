@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <com.android.car.settings.common.TopLevelIconShapeDrawable
+            android:width="@*android:dimen/car_primary_icon_size"
+            android:height="@*android:dimen/car_primary_icon_size"
+            android:tint="#272D36"/>
+    </item>
+    <item>
+        <vector
+            android:width="@*android:dimen/car_primary_icon_size"
+            android:height="@*android:dimen/car_primary_icon_size"
+            android:viewportWidth="36"
+            android:viewportHeight="36">
+            <group android:translateX="6" android:translateY="6">
+                <path
+                    android:strokeColor="#00BFA5"
+                    android:strokeWidth="2"
+                    android:strokeLineCap="round"
+                    android:strokeLineJoin="round"
+                    android:pathData="M1,12 C1,12 5,4 12,4 C19,4 23,12 23,12 C23,12 19,20 12,20 C5,20 1,12 1,12 Z"/>
+                <path
+                    android:strokeColor="#00BFA5"
+                    android:strokeWidth="2"
+                    android:strokeLineCap="round"
+                    android:strokeLineJoin="round"
+                    android:pathData="M9,12 A3,3 0 1 0 15,12 A3,3 0 1 0 9,12 Z"/>
+            </group>
+        </vector>
+    </item>
+</layer-list>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <com.android.car.settings.common.TopLevelIconShapeDrawable
+            android:width="@*android:dimen/car_primary_icon_size"
+            android:height="@*android:dimen/car_primary_icon_size"
+            android:tint="#272D36"/>
+    </item>
+    <item>
+        <vector
+            android:width="@*android:dimen/car_primary_icon_size"
+            android:height="@*android:dimen/car_primary_icon_size"
+            android:viewportWidth="36"
+            android:viewportHeight="36">
+            <group android:translateX="6" android:translateY="6">
+                <path
+                    android:strokeColor="#00BFA5"
+                    android:strokeWidth="2"
+                    android:strokeLineCap="round"
+                    android:strokeLineJoin="round"
+                    android:pathData="M2,12 A10,10 0 1 0 22,12 A10,10 0 1 0 2,12 Z"/>
+                <path
+                    android:strokeColor="#00BFA5"
+                    android:strokeWidth="2"
+                    android:strokeLineCap="round"
+                    android:strokeLineJoin="round"
+                    android:pathData="M11,8 A1,1 0 1 0 13,8 A1,1 0 1 0 11,8 Z"/>
+                <path
+                    android:strokeColor="#00BFA5"
+                    android:strokeWidth="2"
+                    android:strokeLineCap="round"
+                    android:strokeLineJoin="round"
+                    android:pathData="M7,11 L12,12 L17,11"/>
+                <path
+                    android:strokeColor="#00BFA5"
+                    android:strokeWidth="2"
+                    android:strokeLineCap="round"
+                    android:strokeLineJoin="round"
+                    android:pathData="M12,12 V15"/>
+                <path
+                    android:strokeColor="#00BFA5"
+                    android:strokeWidth="2"
+                    android:strokeLineCap="round"
+                    android:strokeLineJoin="round"
+                    android:pathData="M12,15 L9.5,19"/>
+                <path
+                    android:strokeColor="#00BFA5"
+                    android:strokeWidth="2"
+                    android:strokeLineCap="round"
+                    android:strokeLineJoin="round"
+                    android:pathData="M12,15 L14.5,19"/>
+            </group>
+        </vector>
+    </item>
+</layer-list>
