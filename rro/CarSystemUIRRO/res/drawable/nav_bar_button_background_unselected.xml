@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path android:fillColor="@color/car_nav_icon_background_color" android:pathData="M18,8 H30 A16,16 0 0 1 30,40 H18 A16,16 0 0 1 18,8 Z"/>
+</vector>

@@ -94,18 +94,18 @@ MUSIC = ["M9,18 V5 L21,3 V16", circle(6, 18, 3), circle(18, 16, 3)]
 N = "@color/car_nav_icon_fill_color"
 SEL = "@color/car_nav_icon_fill_color_selected"
 
-def dock(name, paths, color, w="44dp", h="44dp", vw=40, vh=40, tx=5, ty=5):
+def dock(name, paths, color, w="44dp", h="44dp", vw=40, vh=40, tx=2.6, ty=2.6):
     stroke = "#00BFA5" if color == SEL else "#E5E7EB"
     emit(f"{SYS}/drawable", name,
-         vector(w, h, vw, vh, paths, color, tx, ty, 1.25),
-         (vw, vh, tx, ty, 1.25, paths, stroke, "#121417"))
+         vector(w, h, vw, vh, paths, color, tx, ty, 1.45),
+         (vw, vh, tx, ty, 1.45, paths, stroke, "#121417"))
 
 dock("car_ic_apps", APPS, N)
 dock("car_ic_apps_selected", APPS, SEL)
 dock("car_ic_home", HOME, N)
 dock("car_ic_hvac", HVAC, N)
 dock("car_ic_notification", NOTIF, N)
-dock("car_ic_control_center", CTRL, N, "37dp", "36dp", 37, 36, 3.5, 3)
+dock("car_ic_control_center", CTRL, N, "37dp", "36dp", 37, 36, 1.1, 0.6)
 dock("car_ic_music", MUSIC, N)
 dock("car_ic_music_selected", MUSIC, SEL)
 
