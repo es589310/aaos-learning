@@ -63,3 +63,16 @@ It renames the "Sound" and "Display" entries to "Sound (RRO test)" and "Display 
 - Verify: `adb shell cmd overlay list | grep -i emin` shows `[x] com.emin.car.settings.rro`
 
 Stop the virtual device: `HOME=/mnt/aosp/cvd_home stop_cvd`
+
+## Project 1 - Part 2: UI customization with RROs
+
+All changes are done as Runtime Resource Overlays plus a few small in-tree patches, so the AOSP sources stay clean.
+
+- `rro/CarSettingsRRO` - strings, colors and icons for the Settings app
+- `rro/CarSystemUIRRO` - HVAC panel and dock colors and icons
+- `patches/color_palettes.patch` - global teal/dark palette (car-resource-common)
+- `patches/hvac_temperature_range.patch` - HVAC range 16-32 C, Celsius default (VHAL config)
+- `scripts/gen_*_icons.py` - generators for the icon set (24x24 grid, stroke 2, round caps)
+
+Key lessons: overlayable targets need `targetName`; overlays cannot reference target dimens, so
+sizes must be literals; the OEM design token RROs are not part of this product.
