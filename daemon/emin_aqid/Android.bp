@@ -1,0 +1,24 @@
+cc_binary {
+    name: "emin_aqid",
+    vendor: true,
+    defaults: ["vhalclient_defaults"],
+    srcs: ["emin_aqid.cpp"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+    shared_libs: [
+        "android.hardware.automotive.vehicle@2.0",
+        "libbase",
+        "libbinder",
+        "libcutils",
+        "libhidlbase",
+        "liblog",
+        "libutils",
+    ],
+    static_libs: [
+        "libbase",
+        "libvhalclient",
+    ],
+    init_rc: ["emin_aqid.rc"],
+}

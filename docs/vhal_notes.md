@@ -49,3 +49,11 @@ Set path: CarPropertyManager.java:3048 (mService.setProperty) ... PropertyHalSer
   `device/google/cuttlefish/build/Android.bp` and `host/commands/vhal_proxy_server/Android.bp` (`patches/cuttlefish_vhal.patch`).
 - Verified: `cmd car_service get-property-value 0x21600A01 0` -> 35.0; set 120.5 -> 120.5.
 - Finding: set 600 (above max 500) is accepted; the fake HAL does not enforce minFloatValue/maxFloatValue on set.
+
+## Part 3: native C++ daemon `emin_aqid`
+- `daemon/emin_aqid/{emin_aqid.cpp,Android.bp,emin_aqid.rc}` (copy to `vendor/emin/daemon/`).
+- Uses `libvhalclient` (`IVhalClient::tryCreate`, `createHalPropValue`, `setFloatValues`, `setValueSync`), `vendor: true`, defaults `vhalclient_defaults`.
+- Modeled on `packages/services/Car/cpp/security/vehicle_binding_util`.
+- Writes CABIN_AQI = 60 + 50*sin(0.3*step) every 5 s.
+- `m emin_aqid` installs to `out/target/product/vsoc_x86_64_only/vendor/bin/`; tested via `adb push` to /data/local/tmp (runs in `su` domain, SELinux not involved yet).
+- Result: logcat `emin_aqid: CABIN_AQI=...`, `cmd car_service get-property-value 0x21600A01 0` shows changing values.
