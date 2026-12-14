@@ -1,0 +1,6 @@
+prebuilt_etc_host {
+    name: "Host_Prebuilt_EminProperties_JSON",
+    filename_from_src: true,
+    src: "EminProperties.json",
+    relative_install_path: "automotive/vhalconfig/",
+}

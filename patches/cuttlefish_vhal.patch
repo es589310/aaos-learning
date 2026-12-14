@@ -1,0 +1,24 @@
+diff --git a/build/Android.bp b/build/Android.bp
+index 01efe67..1993b5c 100644
+--- a/build/Android.bp
++++ b/build/Android.bp
+@@ -400,6 +400,7 @@ automotive_vhal_prop_configs = [
+     "Host_Prebuilt_VehicleHalDefaultProperties_JSON",
+     "Host_Prebuilt_VehicleHalTestProperties_JSON",
+     "Host_Prebuilt_VehicleHalVendorClusterTestProperties_JSON",
++    "Host_Prebuilt_EminProperties_JSON",
+ ]
+ 
+ cvd_host_avb_testkey = [
+diff --git a/host/commands/vhal_proxy_server/Android.bp b/host/commands/vhal_proxy_server/Android.bp
+index 6716dda..a3f33f8 100644
+--- a/host/commands/vhal_proxy_server/Android.bp
++++ b/host/commands/vhal_proxy_server/Android.bp
+@@ -27,6 +27,7 @@ cc_binary_host {
+         "Host_Prebuilt_VehicleHalDefaultProperties_JSON",
+         "Host_Prebuilt_VehicleHalTestProperties_JSON",
+         "Host_Prebuilt_VehicleHalVendorClusterTestProperties_JSON",
++        "Host_Prebuilt_EminProperties_JSON",
+     ],
+     static_libs: [
+         "FakeVehicleHardware",

@@ -1,0 +1,22 @@
+{
+    "apiVersion": 2,
+    "properties": [
+        {
+            "property": 559942145,
+            "comment": "CABIN_AQI = 0x0A01 + VENDOR + GLOBAL + FLOAT = 0x21600A01. Cabin air quality index 0-500.",
+            "defaultValue": {
+                "floatValues": [
+                    35.0
+                ]
+            },
+            "access": "VehiclePropertyAccess::READ_WRITE",
+            "changeMode": "VehiclePropertyChangeMode::ON_CHANGE",
+            "hasSupportedValueInfo": {
+                "hasMinSupportedValue": true,
+                "hasMaxSupportedValue": true
+            },
+            "minFloatValue": 0.0,
+            "maxFloatValue": 500.0
+        }
+    ]
+}

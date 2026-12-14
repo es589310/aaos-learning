@@ -39,3 +39,13 @@ Set path: CarPropertyManager.java:3048 (mService.setProperty) ... PropertyHalSer
 - `cmd car_service get-property-value 0x15600503 1` -> 18.5 CELSIUS
 - `cmd car_service get-property-value 0x25600102 49` -> 1.0 (wrong area 1 fails: area must match config)
 - `cmd car_service set-property-value 0x23400103 1 5` then get -> 5 (vendor INT prop works read/write from shell)
+
+## Part 2: custom vendor property CABIN_AQI
+- ID `0x21600A01` (= 559942145) = 0x0A01 + VENDOR + GLOBAL(0x01000000) + FLOAT. Float, 0-500, default 35.0, READ_WRITE, ON_CHANGE.
+- Defined in `vhal/EminProperties.json` (JSON `property` accepts a plain decimal int when no named constant exists).
+- `FakeVehicleHardware::loadPropConfigsFromDir` loads every `*.json` in the vhalconfig dir, so a new file is enough.
+- Prototype without build: copy JSON to `out/host/linux-x86/etc/automotive/vhalconfig/`, restart the VM.
+- Build wiring: `vhal/Android.bp` (`prebuilt_etc_host`, installed to `automotive/vhalconfig/`) + one line each in
+  `device/google/cuttlefish/build/Android.bp` and `host/commands/vhal_proxy_server/Android.bp` (`patches/cuttlefish_vhal.patch`).
+- Verified: `cmd car_service get-property-value 0x21600A01 0` -> 35.0; set 120.5 -> 120.5.
+- Finding: set 600 (above max 500) is accepted; the fake HAL does not enforce minFloatValue/maxFloatValue on set.
