@@ -1,0 +1,12 @@
+diff --git a/shared/BoardConfig.mk b/shared/BoardConfig.mk
+index 3b4bc6b..23d1b9d 100644
+--- a/shared/BoardConfig.mk
++++ b/shared/BoardConfig.mk
+@@ -345,6 +345,7 @@ WIFI_DRIVER_FW_PATH_AP      := "/dev/null"
+ BOARD_VENDOR_SEPOLICY_DIRS += device/google/cuttlefish/shared/sepolicy/vendor
+ BOARD_VENDOR_SEPOLICY_DIRS += device/google/cuttlefish/shared/sepolicy/vendor/seriallogging
+ BOARD_VENDOR_SEPOLICY_DIRS += device/google/cuttlefish/shared/sepolicy/vendor/google
++BOARD_VENDOR_SEPOLICY_DIRS += vendor/emin/sepolicy
+ 
+ BOARD_SEPOLICY_DIRS += system/bt/vendor_libs/linux/sepolicy
+ 

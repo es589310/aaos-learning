@@ -57,3 +57,20 @@ Set path: CarPropertyManager.java:3048 (mService.setProperty) ... PropertyHalSer
 - Writes CABIN_AQI = 60 + 50*sin(0.3*step) every 5 s.
 - `m emin_aqid` installs to `out/target/product/vsoc_x86_64_only/vendor/bin/`; tested via `adb push` to /data/local/tmp (runs in `su` domain, SELinux not involved yet).
 - Result: logcat `emin_aqid: CABIN_AQI=...`, `cmd car_service get-property-value 0x21600A01 0` shows changing values.
+
+## Part 4: init.rc lifecycle
+- `daemon/emin_aqid/emin_aqid.rc`: `service emin_aqid /vendor/bin/emin_aqid`, `class late_start`, `user system`, `group system` (no `disabled`, not `oneshot` so init restarts it).
+- `emin_aqid` added to `PRODUCT_PACKAGES` in `aosp_cf.mk` (installs binary + rc into /vendor).
+- First boot result: `init: Could not start service 'emin_aqid' ... no domain transition from u:r:init:s0` (this error appears even in permissive mode: every service needs its own domain).
+- Lifecycle test: `adb shell pkill emin_aqid` -> init restarted it immediately (pid 734 -> 5117).
+
+## Part 5: SELinux policy (vendor/emin/sepolicy)
+- `emin_aqid.te`: `type emin_aqid, domain;` `type emin_aqid_exec, exec_type, vendor_file_type, file_type;` `init_daemon_domain(emin_aqid)`.
+- `file_contexts`: `/vendor/bin/emin_aqid u:object_r:emin_aqid_exec:s0`.
+- Wired in with `BOARD_VENDOR_SEPOLICY_DIRS += vendor/emin/sepolicy` (`patches/cuttlefish_sepolicy.patch`).
+- Round 1 used `permissive emin_aqid;` to collect all denials at once (dmesg `avc: denied`):
+  binder call -> servicemanager; service_manager find hal_vehicle_service; binder call/transfer -> hal_vehicle_default;
+  and hal_vehicle_default -> emin_aqid binder call (permissive=0, because the VHAL domain is enforcing: setValueSync failed even though our domain was permissive).
+- Fix with macros instead of hand-written allows: `binder_use(emin_aqid)` and `hal_client_domain(emin_aqid, hal_vehicle)`; `permissive` removed.
+- Result (Enforcing): no `avc: denied` for emin_aqid, CABIN_AQI updates every 5 s.
+- Lesson: a permissive client domain does not bypass enforcing denials made by the other side (server domain).

@@ -2,4 +2,3 @@ service emin_aqid /vendor/bin/emin_aqid
     class late_start
     user system
     group system
-    disabled

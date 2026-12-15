@@ -1,0 +1,12 @@
+# Domain for the emin_aqid daemon (Project 2)
+type emin_aqid, domain;
+type emin_aqid_exec, exec_type, vendor_file_type, file_type;
+
+# init may start it and switch it into the emin_aqid domain
+init_daemon_domain(emin_aqid)
+
+# talk to servicemanager over binder
+binder_use(emin_aqid)
+
+# act as a Vehicle HAL client: find IVehicle service, binder both directions
+hal_client_domain(emin_aqid, hal_vehicle)
