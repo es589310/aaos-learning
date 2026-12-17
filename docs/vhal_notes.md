@@ -74,3 +74,14 @@ Set path: CarPropertyManager.java:3048 (mService.setProperty) ... PropertyHalSer
 - Fix with macros instead of hand-written allows: `binder_use(emin_aqid)` and `hal_client_domain(emin_aqid, hal_vehicle)`; `permissive` removed.
 - Result (Enforcing): no `avc: denied` for emin_aqid, CABIN_AQI updates every 5 s.
 - Lesson: a permissive client domain does not bypass enforcing denials made by the other side (server domain).
+
+## Part 6: Kotlin car app `EminAqiApp`
+- `app/EminAqiApp/`: `Android.bp`, `AndroidManifest.xml`, `com.emin.aqiapp.xml` (privapp allowlist), `src/com/emin/aqiapp/MainActivity.kt`.
+- `Car.createCar(...)` -> `CarPropertyManager` -> `registerCallback` on 0x21600A01 (+ `getFloatProperty` for the first value); shows "Cabin AQI <value>", green <50, yellow <100, red otherwise.
+- Vendor property needs `android.car.permission.CAR_VENDOR_EXTENSION` (`signature|privileged`), so the app is a platform-signed priv-app with an allowlist
+  (`privileged: true`, `certificate: "platform"`, `platform_apis: true`, `libs: ["android.car-system-stubs"]`).
+- Build error: `Device makefile produces files inside ... car_generic_system.mk's artifact path requirement`
+  (offending `system/priv-app/...`). Cuttlefish's /system is generic; device-specific files must go to another partition:
+  fixed with `system_ext_specific: true` on both the app and the allowlist (`/system_ext/priv-app`, `/system_ext/etc/permissions`).
+- Verified: `dumpsys package com.emin.aqiapp` -> `CAR_VENDOR_EXTENSION: granted=true`; screen shows live value changing every 5 s.
+- Full chain: emin_aqid -> VHAL -> CarService -> CarPropertyManager -> app.

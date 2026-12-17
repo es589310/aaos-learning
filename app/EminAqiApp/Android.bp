@@ -1,0 +1,25 @@
+android_app {
+    name: "EminAqiApp",
+    system_ext_specific: true,
+    srcs: ["src/**/*.kt"],
+    platform_apis: true,
+    privileged: true,
+    certificate: "platform",
+    optimize: {
+        enabled: false,
+    },
+    dex_preopt: {
+        enabled: false,
+    },
+    enforce_uses_libs: false,
+    libs: ["android.car-system-stubs"],
+    required: ["allowed_privapp_com.emin.aqiapp"],
+}
+
+prebuilt_etc {
+    name: "allowed_privapp_com.emin.aqiapp",
+    system_ext_specific: true,
+    sub_dir: "permissions",
+    src: "com.emin.aqiapp.xml",
+    filename_from_src: true,
+}
