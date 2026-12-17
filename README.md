@@ -87,10 +87,12 @@ sizes must be literals; the OEM design token RROs are not part of this product.
 
 Goal: follow a vehicle signal from a native service all the way to an Android Automotive app, and write every layer myself:
 a custom VHAL vendor property, a C++ system daemon, its `init.rc` service, its SELinux policy, and a Kotlin app.
+```
 emin_aqid (C++ daemon, own SELinux domain)
   -> VHAL (CABIN_AQI, 0x21600A01)
   -> CarService / CarPropertyManager
   -> EminAqiApp (Kotlin priv-app) -> live value on screen
+```
 
 Details and research notes: `docs/vhal_notes.md`.
 
@@ -121,6 +123,7 @@ Details and research notes: `docs/vhal_notes.md`.
 3. Build with the normal command from the first section, start Cuttlefish.
 
 ### Verify
+```bash
 adb shell getenforce # Enforcing
 adb shell getprop init.svc.emin_aqid # running
 adb shell ps -AZ | grep emin_aqid # u:r:emin_aqid:s0
@@ -128,6 +131,7 @@ adb shell dmesg | grep "avc.*emin_aqid" # empty
 adb shell cmd car_service get-property-value 0x21600A01 0 # value changes every 5 s
 adb shell dumpsys package com.emin.aqiapp | grep CAR_VENDOR # granted=true
 adb shell am start -n com.emin.aqiapp/.MainActivity # shows "Cabin AQI <value>"
+```
 
 Fast prototyping without a build: copy a new JSON into `out/host/linux-x86/etc/automotive/vhalconfig/` and restart the VM.
 
