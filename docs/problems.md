@@ -37,3 +37,17 @@ How I found it: `adb shell cmd overlay dump <pkg>` and `adb logcat -d | grep idm
 - Symptom: black screen, `sys.boot_completed` never set, repeated ANRs and system_server restarts.
 - Root cause: ufw blocked guest-to-host traffic on `cvd-ebr`, so the guest VHAL could not reach `vhal_proxy_server` at 192.168.98.1:9300.
 - Fix: `sudo ufw allow in on cvd-ebr` (also `cvd-mtap-01`, `cvd-wifiap-01`).
+
+
+## Project 3 (Yocto)
+
+| Problem | Cause | Fix |
+|---|---|---|
+| bitbake: command not found | New terminal, build env not loaded | source poky/oe-init-build-env build |
+| git clone via git:// hangs | Port 9418 blocked | Clone over https:// |
+| hashserv FileNotFoundError in runqueue | Local hash equivalence server socket failed | BB_HASHSERVE = empty and BB_SIGNATURE_HANDLER = OEBasicHash |
+| systemd-inhibit: Failed to execute | bitbake not in PATH (env not sourced) | Source the env first, then run under systemd-inhibit |
+| Login incorrect in QEMU | Typed a program name at the login prompt | Log in as root, then run the program |
+| Ctrl+A then X did not quit QEMU | Key combo not delivered | Run poweroff inside the guest |
+| ls: Input/output error on /mnt/aosp | USB disk dropped and re-attached under a new device name | cd into the path again from a new shell; ext4 journal recovery made it consistent |
+| Virtual Local CAN Interface not visible in menuconfig | It is under Device Drivers, not the CAN submenu | Search VCAN with / and jump with the result number |

@@ -146,3 +146,82 @@ Fast prototyping without a build: copy a new JSON into `out/host/linux-x86/etc/a
 - Never press `Ctrl+Z` during a build: a stopped `soong_ui` ignores signals and keeps the `out/.lock`.
 
 Skills: AAOS Vehicle HAL, AIDL, native C++ system services, init.rc lifecycle, SELinux policy authoring, Soong/Android.bp, privapp permissions, Kotlin + CarPropertyManager.
+
+
+## Project 3: Yocto Project, custom BSP layer and QEMU ARM64
+
+Goal: understand the Linux layer underneath Android by building a minimal embedded Linux image with Yocto, then extending it with my own layer: a custom C application recipe and a kernel configuration fragment.
+
+```
+Poky (scarthgap 5.0.22) + BitBake
+        |
+        +-- meta-emin-bsp (my layer, priority 6)
+        |       +-- emin-aqi recipe        -> /usr/bin/emin-aqi in the image
+        |       +-- linux-yocto bbappend   -> can.cfg (CAN, VCAN) in the kernel
+        |
+        v
+core-image-minimal (qemuarm64) -> runqemu -> ARM64 Linux 6.6.162 booting in QEMU
+```
+
+### What is in the repo
+
+| Path | Purpose |
+|---|---|
+| yocto/meta-emin-bsp/conf/layer.conf | Layer definition |
+| yocto/meta-emin-bsp/recipes-emin/emin-aqi/ | C program plus its .bb recipe |
+| yocto/meta-emin-bsp/recipes-kernel/linux/ | bbappend and can.cfg kernel fragment |
+| yocto/conf/local.conf.excerpt | The local.conf lines I changed |
+| docs/yocto_notes.md | Step-by-step technical log |
+
+### Design notes
+
+- The layer sits above Poky (priority 6 vs 5), so my bbappend and recipes win on conflicts.
+- The kernel is changed with a config fragment, not by editing .config: a fragment survives rebuilds and travels with the layer.
+- The emin-aqi program is the Yocto twin of the Android emin_aqid daemon from Project 2 (same sine-wave AQI values).
+
+### Reproduce
+
+```bash
+# 1. Prerequisites (Ubuntu 22.04)
+sudo apt install -y gawk texinfo chrpath socat python3-git python3-jinja2 python3-subunit mesa-common-dev lz4
+
+# 2. Poky and my layer
+mkdir -p /mnt/aosp/yocto && cd /mnt/aosp/yocto
+git clone -b scarthgap --depth 1 https://git.yoctoproject.org/git/poky
+cp -r ~/aaos-learning/yocto/meta-emin-bsp .
+source poky/oe-init-build-env build
+
+# 3. Configuration (see yocto/conf/local.conf.excerpt)
+bitbake-layers add-layer ../meta-emin-bsp
+cat ~/aaos-learning/yocto/conf/local.conf.excerpt >> conf/local.conf
+
+# 4. Build and run (first build takes several hours)
+bitbake core-image-minimal
+runqemu qemuarm64 nographic slirp
+```
+
+Log in as root (no password). Stop the VM with poweroff.
+
+### Verify
+
+```bash
+zcat /proc/config.gz | grep -E "CONFIG_CAN(_VCAN|_RAW)?="   # all three =y
+ls /proc/net/can                                            # CAN subsystem is live
+ip link add dev vcan0 type vcan && ip link set up vcan0 && ip link show vcan0
+emin-aqi                                                    # CABIN_AQI=... every 5 s
+```
+
+Expected boot log lines: vcan: Virtual CAN interface driver, can: raw protocol, can: broadcast manager protocol.
+
+### Lessons learned
+
+- Run source poky/oe-init-build-env build in every new terminal; without it bitbake is not found.
+- Use https:// to clone Poky; the git:// port (9418) can be blocked.
+- The local hash equivalence server failed to start (hashserv FileNotFoundError); disabling it (BB_HASHSERVE empty, OEBasicHash) is fine for a single-developer build.
+- A recipe only builds a package; the package reaches the image only through IMAGE_INSTALL.
+- Change the kernel with a config fragment plus a bbappend, then prove it with bitbake -c kernel_configme -f linux-yocto (this regenerates .config from fragments only, so manual menuconfig edits cannot hide a missing fragment).
+- Use a hard MACHINE = in local.conf additions; the default MACHINE ??= keeps the first value.
+- CONFIG_CAN_VCAN is not in the CAN submenu; it lives under Device Drivers, Network device support, CAN Device Drivers. Use / in menuconfig to search.
+- An external USB disk can drop and come back under a new name; a shell sitting in the old mount then reports Input/output error. Open a new shell in the re-mounted path.
+
+Skills: Yocto Project (Poky, BitBake), recipes and bbappends, custom meta-layers, cross-compiled C applications, Linux kernel configuration (menuconfig, config fragments), QEMU ARM64 bring-up, CAN bus subsystem (SocketCAN, vcan).
