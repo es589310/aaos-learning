@@ -1,0 +1,6 @@
+MACHINE ??= "qemuarm64"
+BB_NUMBER_THREADS = "6"
+PARALLEL_MAKE = "-j6"
+BB_HASHSERVE = ""
+BB_SIGNATURE_HANDLER = "OEBasicHash"
+IMAGE_INSTALL:append = " emin-aqi"
