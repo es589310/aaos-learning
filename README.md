@@ -1,21 +1,33 @@
-# AAOS Learning
+# AAOS Learning: Android Automotive OS and Embedded Linux Platform Engineering
 
-Project 1: Building AOSP Android Automotive OS (AAOS) from source and running it on a Cuttlefish virtual device.
+Three hands-on projects covering both layers of an automotive platform: the Android layer (AOSP, Vehicle HAL, SELinux) and the Linux layer beneath it (Yocto, kernel, BSP).
 
-## Goals
+| Project | What I built | Key skills |
+|---|---|---|
+| [1. AAOS from source](#project-1-building-aaos-from-source-and-customizing-it-with-rros) | AAOS image on Cuttlefish, UI restyled with RROs | AOSP, Soong, Cuttlefish, RRO |
+| [2. Vehicle HAL and SELinux](#project-2-vehicle-hal-native-c-daemon-and-selinux) | Custom VHAL property, C++ daemon, init.rc, SELinux policy, Kotlin app | VHAL, AIDL, native C++, SELinux |
+| [3. Yocto and BSP](#project-3-yocto-project-custom-bsp-layer-and-qemu-arm64) | ARM64 Linux image in QEMU, own layer, C recipe, kernel CAN fragment | Yocto, BitBake, kernel config |
+
+---
+
+## Project 1: Building AAOS from source and customizing it with RROs
+
+Building AOSP Android Automotive OS (AAOS) from source, running it on a Cuttlefish virtual device and customizing its UI with Runtime Resource Overlays.
+
+### Goals
 - Get comfortable with the huge AOSP codebase
 - Learn the Soong/Ninja build system
 - Run and debug a Cuttlefish virtual device
-- Next stage: write my own RRO (Runtime Resource Overlay) package
+- Customize the UI with my own RRO (Runtime Resource Overlay) packages
 
-## Environment
+### Environment
 - Ubuntu, 12 cores, 15 GB RAM, VT-x
 - Source and build output on a 1 TB HDD (ext4), mounted at `/mnt/aosp`
 - Swap on NVMe: 32 GB + 48 GB
 - AOSP: `android-17.0.0_r1` (Android 17 "Baklava")
 - Target: `aosp_cf_x86_64_auto-trunk_staging-userdebug`
 
-## Steps
+### Steps
 1. **Disk**: formatted the HDD as ext4 and mounted it by UUID in `/etc/fstab` (see `configs/fstab-example.txt`).
 2. **repo**: installed the launcher, then:
    ```bash
@@ -38,22 +50,25 @@ Project 1: Building AOSP Android Automotive OS (AAOS) from source and running it
    ```
    Stop the device with `stop_cvd`.
 
-## Status
+### Status
 - [x] Source synced
 - [x] Clean AAOS image built
 - [x] Booted on Cuttlefish
 - [x] Own RRO package (`rro/`): `Android.bp`, `AndroidManifest.xml`, `PRODUCT_PACKAGES`
 - [x] Verify with `adb shell cmd overlay list`
 
-## Layout
-- `docs/problems.md`: problems I hit and how I fixed them
-- `scripts/`: launch script
+### Layout
+- `docs/`: `problems.md` (problems and fixes), `vhal_notes.md` (Project 2 notes), `yocto_notes.md` (Project 3 notes)
+- `scripts/`: Cuttlefish launch script and icon generators
 - `configs/`: configuration examples
-- `rro/`: my overlay module (in progress)
+- `patches/`: small in-tree AOSP patches
+- `rro/`: Runtime Resource Overlays (Settings, SystemUI, Dialer, Media, Radio)
+- `vhal/`, `daemon/`, `sepolicy/`, `app/`: Project 2 code
+- `yocto/`: Project 3 layer and configuration
 
 Note: the AOSP source and `out/` are not in this repo (139 GB+).
 
-## RRO result
+### RRO result
 `rro/CarSettingsRRO` is a static Runtime Resource Overlay for CarSettings (`com.android.car.settings`).
 It renames the "Sound" and "Display" entries to "Sound (RRO test)" and "Display (RRO test)".
 
@@ -64,7 +79,7 @@ It renames the "Sound" and "Display" entries to "Sound (RRO test)" and "Display 
 
 Stop the virtual device: `HOME=/mnt/aosp/cvd_home stop_cvd`
 
-## Project 1 - Part 2: UI customization with RROs
+### Project 1 - Part 2: UI customization with RROs
 
 All changes are done as Runtime Resource Overlays plus a few small in-tree patches, so the AOSP sources stay clean.
 
